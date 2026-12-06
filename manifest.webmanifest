@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Unified DI-Geophysics (WinSev)",
+  "short_name": "DI-Geophysics",
+  "description": "Field Data, 1D VES Bilog, SEV Model, Profile & Geo-Electrical Cross Section PWA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#d4d0c8",
+  "theme_color": "#0a246a",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
