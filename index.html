@@ -1,17 +1,141 @@
-<script>
-if ('serviceWorker' in navigator) {
-  let refreshing = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshing) return;
-    refreshing = true;
-    window.location.reload();
-  });
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///C:/Users/Admin/Desktop/WinSev_Unified_Modeler_v31.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { scope: './' }).then((reg) => {
-      reg.update();
-    });
-  });
-}
-</script>
-</body>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WinSev - Field Data, 1D VES Bilog &amp; Geo-Electrical Cross Section</title>
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: "Tahoma", "MS Sans Serif", "Segoe UI", Arial, sans-serif;
+    font-size: 11px;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #d4d0c8;
+    color: #000000;
+    overflow-x: hidden;
+    user-select: none;
+  }
+
+  /* Classic Windows Menu Bar */
+  .menu-bar {
+    background: #ece9d8;
+    border-bottom: 1px solid #aca899;
+    padding: 2px 6px;
+    display: flex;
+    gap: 14px;
+    position: relative;
+    z-index: 50;
+  }
+  .menu-item {
+    padding: 2px 6px;
+    cursor: pointer;
+    position: relative;
+  }
+  .menu-item:hover {
+    background: #316ac5;
+    color: #ffffff;
+  }
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #ece9d8;
+    color: #000;
+    border: 2px outset #ffffff;
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.25);
+    min-width: 225px;
+    z-index: 100;
+  }
+  .menu-item:hover .dropdown-menu {
+    display: block;
+  }
+  .dropdown-option {
+    padding: 4px 12px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .dropdown-option:hover {
+    background: #316ac5;
+    color: #ffffff;
+  }
+  .dropdown-sep {
+    height: 1px;
+    background: #aca899;
+    margin: 2px 4px;
+  }
+
+  /* Icon Toolbar + A / R Status Readout */
+  .icon-toolbar {
+    background: #ece9d8;
+    border-bottom: 1px solid #808080;
+    padding: 3px 6px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .tool-icon-btn {
+    width: 24px;
+    height: 22px;
+    background: #ece9d8;
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .tool-icon-btn:hover {
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #808080;
+    border-bottom: 1px solid #808080;
+  }
+  .tool-icon-btn:active {
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+  }
+  .coord-readout {
+    margin-left: 60px;
+    font-size: 11px;
+    color: #000000;
+    letter-spacing: 0.2px;
+  }
+  .sync-pill {
+    margin-left: 14px;
+    background: #e2e8f0;
+    border: 1px solid #808080;
+    padding: 1px 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .quick-bar-right {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  /* WinSev Main Tabs */
+  .win-tabs {
+    background: #ece9d8;
+    padding: 4px 4px 0 4px;
+    display: flex;
+    border-bottom: 1px solid #808080;
+  }
+  .win-tab {
+    flex: 1;
+    text-align: center;
+    padding: 5px 6px;
+    background: #e4e0d0;
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #808080;
+    border-top-left
